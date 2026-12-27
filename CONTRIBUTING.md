@@ -22,9 +22,9 @@ that toolchain, not whatever is on `PATH`.
 ## Workflow
 
 ```bash
-make check   # fmt, vet, lint, test — run this before committing
-make test             # go test ./...
-make test.coverage     # with coverage
+just check   # fmt, vet, lint, test — run this before committing
+just test             # go test ./...
+just test-coverage     # with coverage
 go test -bench=. ./pkg/message/   # benchmarks for perf-sensitive changes
 ```
 
@@ -33,13 +33,13 @@ on every commit, plus the full race+coverage suite on push. Don't bypass it
 with `--no-verify` — if a hook fails, fix the underlying issue.
 
 Keep test coverage near the existing bar (check `coverage.out` /
-`make test.coverage.html`) and add benchmarks alongside any change to hot
+`just coverage html`) and add benchmarks alongside any change to hot
 paths (buffer pooling, JSON parsing, queue flush).
 
 ## Versioning
 
-Releases are tagged via `make version.patch` / `version.minor` / `version.major`
-(see `Makefile`). Don't tag manually.
+Releases are tagged via `just release patch` / `minor` / `major`
+(see `justfile`). Don't tag manually.
 
 ## PRs
 

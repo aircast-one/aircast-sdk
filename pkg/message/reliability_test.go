@@ -37,9 +37,10 @@ func TestGoroutineLeaks(t *testing.T) {
 			ctx, cancel := context.WithCancel(context.Background())
 
 			// Start listening
-			done := make(chan error)
+			done := make(chan struct{})
 			go func() {
-				done <- client.Listen(ctx)
+				_ = client.Listen(ctx)
+				close(done)
 			}()
 
 			// Let it run briefly
